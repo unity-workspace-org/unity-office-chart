@@ -73,7 +73,7 @@ render:
   enabled: true
   replicaCount: 2
   image:
-    tag: "e334b8ef"
+    tag: "3f1200ea"
     pullPolicy: Always
   # Keep the renderer on node1 as requested. The image and scratch volume are
   # node-local, and rendering is CPU-heavy.
@@ -106,7 +106,7 @@ wopi:
   image:
     # Pinned on purpose: only bump when the bridge itself changes, otherwise
     # every chart commit restarts it and interrupts saves.
-    tag: "e334b8ef"
+    tag: "3f1200ea"
     pullPolicy: Always
   annotations: {}
   persistence:

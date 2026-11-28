@@ -39,9 +39,12 @@ uoffice:
   numPrespawnChildren: 8
   maxConcurrency: 8
   image:
-    # Bumped to the built commit SHA by the unity-office-server CI pipeline.
-    tag: "e334b8ef"
-    # Always pull the rebuilt overlay image so CSP/config fixes reach the cluster.
+    # The source-built Office Engine image. The unity-office-engine Woodpecker
+    # pipeline owns this tag; the preprod server pipeline no longer bumps it.
+    repository: ghcr.io/unity-workspace-org/uoffice-engine
+    # Seed: working overlay image until the first source build completes.
+    tag: "seed-8ba9ce12"
+    # Always pull the rebuilt engine image so CSP/config fixes reach the cluster.
     pullPolicy: Always
   affinity:
     podAntiAffinity:
